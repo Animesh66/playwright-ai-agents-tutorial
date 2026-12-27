@@ -12,10 +12,12 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
+    { name: 'login', testDir: 'tests/login', testMatch: 'login.setup.ts', use: { baseURL: 'http://localhost:5173' } },
     {
       name: 'ui',
       testDir: 'tests/ui',
-      use: { baseURL: 'http://localhost:5173' },
+      dependencies: ['login'],
+      use: { baseURL: 'http://localhost:5173', storageState: '.auth/customer.json' },
     },
   ],
 });

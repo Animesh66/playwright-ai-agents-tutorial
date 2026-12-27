@@ -5,7 +5,8 @@
   "scripts": {
     "test": "playwright test",
     "check": "tsc --noEmit",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "agent-user": "node scripts/create-agent-user.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66",

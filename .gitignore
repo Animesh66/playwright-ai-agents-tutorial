@@ -1,5 +1,8 @@
 node_modules/
 playwright-report/
 test-results/
+# never commit a login or a password
+.auth/
+.env.mcp
 # files which the agents write while they work
 .playwright-mcp/
