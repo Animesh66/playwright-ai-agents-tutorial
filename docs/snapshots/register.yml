@@ -1,0 +1,68 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "TechStore" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - textbox "Search products..." [ref=e11]
+      - navigation [ref=e12]:
+        - button "☀️" [ref=e13] [cursor=pointer]
+        - link "Shop Now" [ref=e14] [cursor=pointer]:
+          - /url: /shop
+        - link "Home" [ref=e15] [cursor=pointer]:
+          - /url: /
+        - link "Login" [ref=e16] [cursor=pointer]:
+          - /url: /login
+        - link "Register" [ref=e17] [cursor=pointer]:
+          - /url: ""
+        - generic [ref=e18]: 01:51:57 PM
+  - generic [ref=e35]:
+    - generic [ref=e36]:
+      - heading "Create Account" [level=2] [ref=e37]
+      - paragraph [ref=e38]: Join us and start shopping today
+    - generic [ref=e39]:
+      - generic [ref=e40]:
+        - generic [ref=e41]: Full Name
+        - textbox "John Doe" [required] [ref=e42]
+      - generic [ref=e43]:
+        - generic [ref=e44]: Email Address
+        - textbox "you@example.com" [required] [ref=e45]
+      - generic [ref=e46]:
+        - generic [ref=e47]: Gender
+        - generic [ref=e48]:
+          - generic [ref=e49] [cursor=pointer]:
+            - radio "Male" [ref=e50]
+            - generic [ref=e51]: Male
+          - generic [ref=e52] [cursor=pointer]:
+            - radio "Female" [ref=e53]
+            - generic [ref=e54]: Female
+          - generic [ref=e55] [cursor=pointer]:
+            - radio "Other" [ref=e56]
+            - generic [ref=e57]: Other
+      - generic [ref=e58]:
+        - generic [ref=e59]: Date of Birth
+        - textbox [required] [ref=e60]
+      - generic [ref=e61]:
+        - generic [ref=e62]: Password
+        - textbox "Create a strong password" [required] [ref=e63]
+      - generic [ref=e64]:
+        - generic [ref=e65]: Confirm Password
+        - textbox "Re-enter your password" [required] [ref=e66]
+      - button "Create Account" [ref=e67] [cursor=pointer]
+    - paragraph [ref=e69]:
+      - text: Already have an account?
+      - link "Sign in here" [ref=e70] [cursor=pointer]:
+        - /url: /login
+  - contentinfo [ref=e22]:
+    - generic [ref=e23]:
+      - navigation [ref=e24]:
+        - link "Shop Now" [ref=e25] [cursor=pointer]:
+          - /url: /shop
+        - link "Home" [ref=e26] [cursor=pointer]:
+          - /url: /
+        - link "Login" [ref=e27] [cursor=pointer]:
+          - /url: /login
+        - link "Register" [ref=e28] [cursor=pointer]:
+          - /url: ""
+        - link "Terms of Service" [ref=e29] [cursor=pointer]:
+          - /url: /terms
+      - paragraph [ref=e31]: © 2026 TechStore. All rights reserved.
