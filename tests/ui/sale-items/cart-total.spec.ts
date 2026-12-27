@@ -11,10 +11,10 @@ test.describe('Sale items', () => {
     await expect(page.getByText('$103 each')).toBeVisible();
 
     const total = page.getByText('Total', { exact: true }).locator('..');
-    expect(await total.textContent()).toContain('$103');
+    await expect(total).toContainText('$103');
 
     // 2. Click "+".
     await page.getByRole('button', { name: '+', exact: true }).click();
-    expect(await total.textContent()).toContain('$206');
+    await expect(total).toContainText('$206');
   });
 });
