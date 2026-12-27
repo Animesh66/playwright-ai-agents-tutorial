@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gift card</title>
+    <style>
+      body { margin: 0; padding: 40px; font: 20px system-ui; background: #10172a; color: #fff; }
+      canvas { border-radius: 16px; display: block; margin: 24px 0; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Choose a gift card</h1>
+    <canvas id="cards" width="900" height="240"></canvas>
+    <p id="result" role="status">Nothing selected</p>
+    <script>
+      // The three cards are only painted. They are not elements, so a snapshot does not show them.
+      const cards = [
+        { amount: 25, color: '#0ea5e9' },
+        { amount: 50, color: '#8b5cf6' },
+        { amount: 100, color: '#f59e0b' },
+      ];
+      const canvas = document.getElementById('cards');
+      const context = canvas.getContext('2d');
+
+      function draw(selected) {
+        context.clearRect(0, 0, 900, 240);
+        cards.forEach((card, i) => {
+          context.fillStyle = card.color;
+          context.beginPath();
+          context.roundRect(i * 300 + 10, 10, 280, 220, 18);
+          context.fill();
+          if (card === selected) {
+            context.lineWidth = 8;
+            context.strokeStyle = '#fff';
+            context.stroke();
+          }
+          context.fillStyle = '#fff';
+          context.font = 'bold 56px system-ui';
+          context.textAlign = 'center';
+          context.fillText(`$${card.amount}`, i * 300 + 150, 140);
+        });
+      }
+
+      canvas.addEventListener('click', (event) => {
+        const card = cards[Math.floor(event.offsetX / 300)];
+        draw(card);
+        document.getElementById('result').textContent = `Gift card selected: $${card.amount}`;
+      });
+      draw();
+    </script>
+  </body>
+</html>

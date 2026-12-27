@@ -19,5 +19,16 @@ export default defineConfig({
       dependencies: ['login'],
       use: { baseURL: 'http://localhost:5173', storageState: '.auth/customer.json' },
     },
+    {
+      name: 'canvas',
+      testDir: 'tests/canvas',
+      use: { baseURL: 'http://localhost:4173' },
+      // This server belongs only to this project: --project=ui does not start it (new in Playwright 1.66)
+      webServer: {
+        command: 'node examples/server.mjs',
+        url: 'http://localhost:4173',
+        reuseExistingServer: !process.env.CI,
+      },
+    },
   ],
 });

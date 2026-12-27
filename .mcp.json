@@ -2,7 +2,7 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest", "--isolated", "--caps=testing,storage,network,devtools", "--secrets=.env.mcp"]
+      "args": ["-y", "@playwright/mcp@latest", "--isolated", "--caps=testing,storage,network,vision", "--secrets=.env.mcp"]
     }
   }
 }
