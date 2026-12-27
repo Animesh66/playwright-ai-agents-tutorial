@@ -1,20 +1,18 @@
 // spec: specs/sale-items.plan.md
 // seed: tests/ui/seed.spec.ts
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../../fixtures/test';
 
 test.describe('Sale items', () => {
-  test('the cart total uses the sale price, also for two pieces', async ({ page }) => {
-    // 1. Add "Mechanical Keyboard" to the cart and open the cart with a click.
-    await page.goto('/shop');
-    await page.getByRole('link', { name: /Mechanical Keyboard/ }).getByRole('button', { name: 'Add to Cart' }).click();
-    await page.getByRole('banner').getByRole('link', { name: 'Cart' }).click();
-    await expect(page.getByText('$103 each')).toBeVisible();
+  test('the cart total uses the sale price, also for two pieces', async ({ session, shopPage, cartPage }) => {
+    await shopPage.open();
+    await shopPage.addToCart('Mechanical Keyboard');
+    await shopPage.openCart();
 
-    const total = page.getByText('Total', { exact: true }).locator('..');
-    await expect(total).toContainText('$103');
+    await expect(cartPage.item('Mechanical Keyboard')).toContainText('$129');
+    await expect(cartPage.item('Mechanical Keyboard')).toContainText('$103 each');
+    await expect(cartPage.total).toContainText('$103');
 
-    // 2. Click "+".
-    await page.getByRole('button', { name: '+', exact: true }).click();
-    await expect(total).toContainText('$206');
+    await cartPage.increase('Mechanical Keyboard');
+    await expect(cartPage.total).toContainText('$206');
   });
 });

@@ -1,10 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../fixtures/test';
 
-// The agents run this test first. The project "login" has already signed in a customer,
-// so the agents start on the shop page as "Priya Sharma".
+// The agents run this test first. It gives them a signed-in customer on the shop page,
+// and it shows them how a test in this project looks.
 test.describe('Sale items', () => {
-  test('seed', async ({ page }) => {
-    await page.goto('/shop');
-    await expect(page.getByText('Hi, Priya Sharma')).toBeVisible();
+  test('seed', async ({ session, shopPage, page }) => {
+    await shopPage.open();
+    await expect(page.getByText(`Hi, ${session.user.name}`)).toBeVisible();
   });
 });
