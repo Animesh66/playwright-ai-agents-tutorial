@@ -6,3 +6,4 @@ test-results/
 .env.mcp
 # files which the agents write while they work
 .playwright-mcp/
+.playwright-cli/
